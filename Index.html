@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free HTML Web Host</title>
+<style>
+body { font-family:sans-serif; background:#f2f2f2; padding:20px; }
+.container { max-width:800px; margin:auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+input, textarea, button { width:100%; margin-top:10px; padding:10px; font-size:16px; border-radius:5px; border:1px solid #ccc; }
+button { background:#007bff; color:white; border:none; cursor:pointer; }
+button:hover { background:#0056b3; }
+#result { margin-top:20px; }
+iframe { width:100%; height:400px; border:1px solid #ccc; margin-top:10px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>PROTRUST HOST</h1>
+<p>Paste your HTML code below to get a public link instantly.</p>
+
+<form id="htmlForm">
+<input type="text" id="file_name" placeholder="Page Name (optional)">
+<textarea id="html_code" rows="10" placeholder="<html>...</html>"></textarea>
+<button type="submit">Generate Public Link</button>
+</form>
+
+<div id="result"></div>
+</div>
+
+<script>
+const form = document.getElementById('htmlForm');
+form.addEventListener('submit', e => {
+    e.preventDefault();
+    const code = document.getElementById('html_code').value;
+    const name = document.getElementById('file_name').value || 'page' + Math.floor(Math.random()*10000);
+
+    // Create temporary public URL using blob
+    const blob = new Blob([code], {type: 'text/html'});
+    const url = URL.createObjectURL(blob);
+
+    document.getElementById('result').innerHTML = `
+        ✅ Your page: <a href="${url}" target="_blank">${name}.html</a> 
+        <button onclick="copyLink('${url}')">Copy Link</button>
+        <iframe src="${url}"></iframe>
+    `;
+});
+
+function copyLink(url){
+    navigator.clipboard.writeText(url).then(() => {
+        alert('Link copied to clipboard!');
+    });
+}
+</script>
+
+</body>
+</html>
